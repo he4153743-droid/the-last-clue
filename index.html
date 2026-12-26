@@ -3,224 +3,170 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Last Clue | آخرین سرنخ</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Clue - پرونده ۰۰۱</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d14;color:#eee;
+ font-family:Tahoma,Arial,sans-serif;
+ line-height:2
 }
-
-body {
-  margin: 0;
-  background: #090d14;
-  color: #f1f1f1;
-  font-family: Tahoma, Arial, sans-serif;
+header{
+ padding:20px;text-align:center;
+ color:#d5aa62;border-bottom:1px solid #30394a;
+ font-size:22px;font-weight:bold;direction:ltr
 }
-
-header {
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #252d3b;
+main{max-width:750px;margin:auto;padding:20px}
+h2,h3{color:#d5aa62}
+.card{
+ background:#151d29;border:1px solid #344052;
+ border-radius:12px;padding:18px;margin:18px 0
 }
-
-.logo {
-  color: #d5aa62;
-  font-size: 21px;
-  font-weight: bold;
-  direction: ltr;
+button{
+ background:#c49a55;color:#111;border:0;
+ padding:12px 18px;border-radius:8px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+ margin:5px
 }
-
-nav a {
-  color: #ccc;
-  text-decoration: none;
-  margin-right: 15px;
-  font-size: 13px;
+button:disabled{opacity:.4;cursor:not-allowed}
+.clue,.suspect{
+ display:block;width:100%;text-align:right;
+ background:#202c3b;color:#eee;
+ border:1px solid #455267
 }
-
-.hero {
-  min-height: 490px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 35px 20px;
-  background:
-    radial-gradient(ellipse at center, #202b3b 0%, #090d14 70%);
-}
-
-.tag {
-  color: #d5aa62;
-  letter-spacing: 3px;
-  direction: ltr;
-}
-
-h1 {
-  font-size: clamp(35px, 8vw, 65px);
-  color: #e0b76f;
-  direction: ltr;
-  margin: 20px 0;
-}
-
-.hero p {
-  color: #b8c0cc;
-  line-height: 2;
-  max-width: 520px;
-}
-
-button {
-  background: #c49a55;
-  color: #111;
-  border: none;
-  padding: 15px 35px;
-  border-radius: 7px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 20px;
-}
-
-button:hover {
-  background: #e3bd7e;
-}
-
-section {
-  padding: 45px 20px;
-  text-align: center;
-}
-
-h2 {
-  color: #d5aa62;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  max-width: 900px;
-  margin: 30px auto;
-}
-
-.card {
-  background: #151d29;
-  border: 1px solid #303b4b;
-  border-radius: 12px;
-  padding: 25px;
-}
-
-.card h3 {
-  color: #d5aa62;
-}
-
-.card p {
-  color: #aeb8c5;
-  line-height: 2;
-}
-
-#case {
-  display: none;
-  max-width: 650px;
-  margin: 20px auto;
-  background: #151d29;
-  border: 1px solid #c49a55;
-  padding: 25px;
-  border-radius: 12px;
-  line-height: 2;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #7e8998;
-  border-top: 1px solid #252d3b;
-}
+.clue.active{border-color:#d5aa62;background:#344052}
+.result{color:#e7bd77;font-weight:bold}
+#game{display:none}
+#answer{width:100%;padding:12px;border-radius:8px;
+ background:#202c3b;color:white;border:1px solid #59677b}
+footer{text-align:center;padding:25px;color:#8993a0}
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">THE LAST CLUE</div>
-  <nav>
-    <a href="#about">درباره بازی</a>
-    <a href="#cases">پرونده‌ها</a>
-  </nav>
-</header>
+<header>THE LAST CLUE</header>
 
-<div class="hero">
-  <div class="tag">THE TRUTH IS HIDDEN</div>
+<main>
+<section id="intro" class="card">
+<h2>📁 پرونده ۰۰۱: راز نسخه گمشده</h2>
+<p>
+یک نسخه خطی ارزشمند از کتابخانه قدیمی شهر ناپدید شده است.
+سه نفر در زمان ناپدید شدن کتاب در ساختمان حضور داشته‌اند.
+تو باید با بررسی مدارک، حقیقت را پیدا کنی.
+</p>
+<button onclick="startGame()">شروع تحقیقات</button>
+</section>
 
-  <h1>THE LAST CLUE</h1>
-
-  <p>
-    به دنیای اسرارآمیز کارآگاهی خوش آمدی.
-    سرنخ‌ها را پیدا کن، با مظنونان گفت‌وگو کن
-    و حقیقت را کشف کن.
-  </p>
-
-  <button onclick="startCase()">شروع اولین پرونده</button>
+<section id="game" >
+<div class="card">
+<h2>🔎 صحنه پرونده</h2>
+<p>سه مظنون داریم. ابتدا سرنخ‌ها را بررسی کن.</p>
 </div>
 
-<section id="about">
-  <h2>درباره بازی</h2>
-  <p>
-    تو یک کارآگاه هستی.
-    هر انتخاب می‌تواند مسیر داستان را تغییر دهد.
-  </p>
+<div class="card">
+<h3>📜 سرنخ‌ها</h3>
+<button class="clue" onclick="showClue(0,this)">
+سرنخ اول: دفتر ورود
+</button>
+<button class="clue" onclick="showClue(1,this)">
+سرنخ دوم: برگه مرمت
+</button>
+<button class="clue" onclick="showClue(2,this)">
+سرنخ سوم: چرخ‌دستی کتابخانه
+</button>
+<p id="clueText">برای مشاهده هر مدرک روی آن بزن.</p>
+<p id="progress">سرنخ‌های بررسی‌شده: ۰ از ۳</p>
+</div>
 
-  <div class="cards">
-    <div class="card">
-      <h3>🕵️ کارآگاهی</h3>
-      <p>پرونده‌های معمایی را بررسی کن و سرنخ‌ها را پیدا کن.</p>
-    </div>
+<div class="card">
+<h3>👥 مظنونان</h3>
+<div class="suspect card">
+<strong>۱. نگهبان: امیر</strong>
+<p>می‌گوید تمام مدت در ورودی ساختمان بوده است.</p>
+</div>
+<div class="suspect card">
+<strong>۲. مرمت‌گر: سارا</strong>
+<p>می‌گوید برای تعمیر چند کتاب به اتاق مرمت رفته است.</p>
+</div>
+<div class="suspect card">
+<strong>۳. کتابدار: نیما</strong>
+<p>می‌گوید در حال مرتب کردن قفسه‌ها بوده است.</p>
+</div>
+</div>
 
-    <div class="card">
-      <h3>🤖 هوش مصنوعی</h3>
-      <p>در نسخه‌های آینده با شخصیت‌های هوشمند بازی گفت‌وگو کن.</p>
-    </div>
-
-    <div class="card">
-      <h3>🔎 کشف حقیقت</h3>
-      <p>مدارک را کنار هم قرار بده و راز پرونده را حل کن.</p>
-    </div>
-  </div>
+<div class="card">
+<h3>⚖️ تصمیم نهایی کارآگاه</h3>
+<p>به نظر تو چه کسی نسخه خطی را برداشته است؟</p>
+<select id="answer">
+<option value="">انتخاب مظنون</option>
+<option value="guard">امیر، نگهبان</option>
+<option value="restorer">سارا، مرمت‌گر</option>
+<option value="librarian">نیما، کتابدار</option>
+</select>
+<br>
+<button onclick="solve()">ثبت رأی نهایی</button>
+<p id="result" class="result"></p>
+<button id="restart" style="display:none" onclick="location.reload()">
+شروع دوباره
+</button>
+</div>
 </section>
+</main>
 
-<section id="cases">
-  <h2>اولین پرونده</h2>
-
-  <div id="case">
-    <h3>📁 پرونده شماره 001: نامه مرموز</h3>
-
-    <p>
-      یک نامه ناشناس در کتابخانه قدیمی شهر پیدا شده است.
-      سه نفر درباره این نامه اطلاعات دارند.
-      اما فقط یکی از آن‌ها حقیقت را می‌داند.
-    </p>
-
-    <p><strong>سرنخ اول:</strong> نامه با جوهر آبی نوشته شده است.</p>
-    <p><strong>سرنخ دوم:</strong> روی نامه تاریخ فردا ثبت شده است.</p>
-
-    <p>کارآگاه، آیا آماده‌ای تحقیق را شروع کنی؟</p>
-  </div>
-</section>
-
-<footer>
-  THE LAST CLUE © 2026
-  <p>Every mystery has one final clue.</p>
-</footer>
+<footer>THE LAST CLUE © 2026</footer>
 
 <script>
-function startCase() {
-  const box = document.getElementById("case");
-  box.style.display = "block";
-  box.scrollIntoView({ behavior: "smooth" });
+let found = [];
+
+const clues = [
+"دفتر ورود نشان می‌دهد کارت مخصوص اتاق مرمت در زمان ناپدید شدن نسخه استفاده شده است.",
+"برگه مرمت نشان می‌دهد سارا همان روز مسئول بررسی نسخه خطی بوده است.",
+"در گزارش جابه‌جایی چرخ‌دستی ثبت شده که سارا کتابی را از اتاق مرمت خارج کرده، اما آن کتاب در فهرست تحویل ثبت نشده است."
+];
+
+function startGame(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("game").style.display="block";
+}
+
+function showClue(n,btn){
+ document.getElementById("clueText").textContent=clues[n];
+ if(!found.includes(n)){
+  found.push(n);
+  btn.classList.add("active");
+ }
+ document.getElementById("progress").textContent=
+ "سرنخ‌های بررسی‌شده: "+found.length+" از ۳";
+}
+
+function solve(){
+ const answer=document.getElementById("answer").value;
+ const result=document.getElementById("result");
+
+ if(found.length<3){
+  result.textContent="اول هر سه سرنخ را بررسی کن، کارآگاه!";
+  return;
+ }
+
+ if(!answer){
+  result.textContent="هنوز مظنونی انتخاب نکرده‌ای!";
+  return;
+ }
+
+ if(answer==="restorer"){
+  result.textContent=
+  "🎉 آفرین کارآگاه! پاسخ درست است. سارا نسخه خطی را بدون ثبت تحویل از کتابخانه خارج کرده بود. تو با کنار هم گذاشتن سه مدرک، راز پرونده را کشف کردی!";
+ }else{
+  result.textContent=
+  "این پاسخ درست نیست! مدارک را دوباره بررسی کن و دوباره تصمیم بگیر.";
+  return;
+ }
+
+ document.getElementById("restart").style.display="inline-block";
 }
 </script>
-
 </body>
 </html>
 
+    <
