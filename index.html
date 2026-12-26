@@ -1,1 +1,226 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Clue | آخرین سرنخ</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090d14;
+  color: #f1f1f1;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252d3b;
+}
+
+.logo {
+  color: #d5aa62;
+  font-size: 21px;
+  font-weight: bold;
+  direction: ltr;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin-right: 15px;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 20px;
+  background:
+    radial-gradient(ellipse at center, #202b3b 0%, #090d14 70%);
+}
+
+.tag {
+  color: #d5aa62;
+  letter-spacing: 3px;
+  direction: ltr;
+}
+
+h1 {
+  font-size: clamp(35px, 8vw, 65px);
+  color: #e0b76f;
+  direction: ltr;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: #b8c0cc;
+  line-height: 2;
+  max-width: 520px;
+}
+
+button {
+  background: #c49a55;
+  color: #111;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #e3bd7e;
+}
+
+section {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+h2 {
+  color: #d5aa62;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.card {
+  background: #151d29;
+  border: 1px solid #303b4b;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.card h3 {
+  color: #d5aa62;
+}
+
+.card p {
+  color: #aeb8c5;
+  line-height: 2;
+}
+
+#case {
+  display: none;
+  max-width: 650px;
+  margin: 20px auto;
+  background: #151d29;
+  border: 1px solid #c49a55;
+  padding: 25px;
+  border-radius: 12px;
+  line-height: 2;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #7e8998;
+  border-top: 1px solid #252d3b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE LAST CLUE</div>
+  <nav>
+    <a href="#about">درباره بازی</a>
+    <a href="#cases">پرونده‌ها</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">THE TRUTH IS HIDDEN</div>
+
+  <h1>THE LAST CLUE</h1>
+
+  <p>
+    به دنیای اسرارآمیز کارآگاهی خوش آمدی.
+    سرنخ‌ها را پیدا کن، با مظنونان گفت‌وگو کن
+    و حقیقت را کشف کن.
+  </p>
+
+  <button onclick="startCase()">شروع اولین پرونده</button>
+</div>
+
+<section id="about">
+  <h2>درباره بازی</h2>
+  <p>
+    تو یک کارآگاه هستی.
+    هر انتخاب می‌تواند مسیر داستان را تغییر دهد.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🕵️ کارآگاهی</h3>
+      <p>پرونده‌های معمایی را بررسی کن و سرنخ‌ها را پیدا کن.</p>
+    </div>
+
+    <div class="card">
+      <h3>🤖 هوش مصنوعی</h3>
+      <p>در نسخه‌های آینده با شخصیت‌های هوشمند بازی گفت‌وگو کن.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔎 کشف حقیقت</h3>
+      <p>مدارک را کنار هم قرار بده و راز پرونده را حل کن.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2>اولین پرونده</h2>
+
+  <div id="case">
+    <h3>📁 پرونده شماره 001: نامه مرموز</h3>
+
+    <p>
+      یک نامه ناشناس در کتابخانه قدیمی شهر پیدا شده است.
+      سه نفر درباره این نامه اطلاعات دارند.
+      اما فقط یکی از آن‌ها حقیقت را می‌داند.
+    </p>
+
+    <p><strong>سرنخ اول:</strong> نامه با جوهر آبی نوشته شده است.</p>
+    <p><strong>سرنخ دوم:</strong> روی نامه تاریخ فردا ثبت شده است.</p>
+
+    <p>کارآگاه، آیا آماده‌ای تحقیق را شروع کنی؟</p>
+  </div>
+</section>
+
+<footer>
+  THE LAST CLUE © 2026
+  <p>Every mystery has one final clue.</p>
+</footer>
+
+<script>
+function startCase() {
+  const box = document.getElementById("case");
+  box.style.display = "block";
+  box.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
+
